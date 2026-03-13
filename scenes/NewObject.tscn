@@ -62,12 +62,13 @@ position = Vector2(-1, 0)
 sprite_frames = SubResource("SpriteFrames_e2ktp")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.9607329
+frame_progress = 0.9376707
 
 [node name="SFXPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1036832661]
 stream = ExtResource("3_g8p83")
 
 [node name="BGMPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1878734620]
 stream = ExtResource("4_5xw3g")
+attenuation = 5.278032
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
