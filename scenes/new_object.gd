@@ -3,17 +3,19 @@ extends Area2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$BGMPlayer.play()
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$BGMPlayer.play()
 	pass
 
 
 func _on_body_entered(body: Node) -> void:
 	if body.get_name() == "Player" or body.get_name() =="Player2":
-		$SFXPlayer.play()
+		var sfx = $SFXPlayer
+		sfx.reparent(get_tree().current_scene)
+		sfx.play()
 		queue_free()
 	pass # Replace with function body.

@@ -17,16 +17,18 @@ Dari objek baru, suatu signal baru dibuat, dengan menentukan interaksi jika play
 	pass ". Dengan adanya deteksi dari objek jika Player masuk, queue_free menentukan objek akan hilang ketika deteksi didapatkan.
 
 5. Audio Feedback
-Dari fungsi _on_body_entered tersebut, ditambahkan kode baru yang menentukan SFX dinyalakan ketika fungsi dimulai, yang berarti SFX didengarkan ketika objek hilang dan player menyentuhnya. Kode barunya adalah "func _on_body_entered(body: Node) -> void:
-	if body.get_name() == "Player" or body.get_name() =="Player2":
-		$SFXPlayer.play()
+Dari fungsi _on_body_entered tersebut, ditambahkan kode baru yang menentukan SFX dinyalakan ketika fungsi dimulai, yang berarti SFX didengarkan ketika objek hilang dan player menyentuhnya. Kode barunya adalah "if body.get_name() == "Player" or body.get_name() =="Player2":
+		var sfx = $SFXPlayer
+		sfx.reparent(get_tree().current_scene)
+		sfx.play()
 		queue_free()
 	pass ""
+Sfx dimasukkan ke variabel dahulu agar 
 
 6. Audio relatif
-BGM player ditempatkan pada objek baru tersebut, sebagai sumber musik, sehingga relativitas disimpan pada objek baru tersebut. Jika player lebih jauh, maka musik akan lebih sulit didengarkan, dan jika lebih dekat maka akan lebih gampang. Musik disimpan pada tiap frame objek ada, pada "func _process(delta: float) -> void:
+BGM player ditempatkan pada objek baru tersebut, sebagai sumber musik, sehingga relativitas disimpan pada objek baru tersebut. Jika player lebih jauh, maka musik akan lebih sulit didengarkan, dan jika lebih dekat maka akan lebih gampang. Musik disimpan pada tiap frame objek ada, pada "func _ready() -> void:
 	$BGMPlayer.play()
-	pass". Ini didukung dengan nilai attentuation pada BGMPlayer yang tinggi, yang akan membuat perbedana jarak dan volume lebih terdengar.
+	pass". Ini didukung dengan nilai attentuation pada BGMPlayer yang tinggi serta max distance yang tinggi, yang akan membuat perbedaan jarak dan volume lebih terdengar. func ready digunakan agar musik dinyalakan satu kali saja. Selain itu, di Player2 ditambahkan camera, agar musik relatif ke kamera dan pemain.
 
 Sumber:
 

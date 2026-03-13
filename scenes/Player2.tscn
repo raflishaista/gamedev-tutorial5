@@ -60,3 +60,5 @@ sprite_frames = SubResource("SpriteFrames_a1ruj")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.5364833
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=591922938]

@@ -64,11 +64,14 @@ animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.9376707
 
-[node name="SFXPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1036832661]
+[node name="SFXPlayer" type="AudioStreamPlayer2D" parent="." unique_id=895443652]
 stream = ExtResource("3_g8p83")
+volume_db = 2.584
 
 [node name="BGMPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1878734620]
 stream = ExtResource("4_5xw3g")
-attenuation = 5.278032
+volume_db = 3.104
+max_distance = 2147.0
+attenuation = 5.8563504
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
