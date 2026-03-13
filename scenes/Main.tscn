@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dsyfep1odrxje"]
 
 [ext_resource type="PackedScene" uid="uid://ds60n6krsavle" path="res://scenes/Ground.tscn" id="1_elqb8"]
-[ext_resource type="PackedScene" uid="uid://6lwxv6nfd44s" path="res://scenes/player.tscn" id="2_rvslj"]
+[ext_resource type="PackedScene" uid="uid://c75jwtf5oqbgb" path="res://scenes/Player2.tscn" id="2_rvslj"]
+[ext_resource type="PackedScene" uid="uid://bll2h53564wx7" path="res://scenes/NewObject.tscn" id="3_0bbpv"]
 
 [node name="Root" type="Node2D" unique_id=918599496]
 
@@ -14,5 +15,10 @@ position = Vector2(856, 324)
 [node name="Ground3" parent="." unique_id=1648397147 instance=ExtResource("1_elqb8")]
 position = Vector2(576, 394)
 
-[node name="Player" parent="." unique_id=1931335517 instance=ExtResource("2_rvslj")]
-position = Vector2(175, 215)
+[node name="Player2" parent="." unique_id=901754804 instance=ExtResource("2_rvslj")]
+position = Vector2(184, 217)
+SPEED = 200
+
+[node name="NewObject" parent="." unique_id=82038051 instance=ExtResource("3_0bbpv")]
+position = Vector2(897, 249)
+rotation = 0.00048335988

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bll2h53564wx7"]
+
+[ext_resource type="Texture2D" uid="uid://dwl301cvthpn4" path="res://assets/newobject.png" id="1_frrwc"]
+[ext_resource type="Script" uid="uid://dxktcolnsa6it" path="res://scenes/new_object.gd" id="1_k8xky"]
+[ext_resource type="AudioStream" uid="uid://baut7h60lf4u4" path="res://assets/newsoundeffect.ogg" id="3_g8p83"]
+[ext_resource type="AudioStream" uid="uid://cekuqq6cljl02" path="res://assets/newbgmusic.ogg" id="4_5xw3g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k8xky"]
+size = Vector2(46, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8p83"]
+atlas = ExtResource("1_frrwc")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xw3g"]
+atlas = ExtResource("1_frrwc")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbhdl"]
+atlas = ExtResource("1_frrwc")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_saf3c"]
+atlas = ExtResource("1_frrwc")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgfsr"]
+atlas = ExtResource("1_frrwc")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e2ktp"]
+animations = [{
+"frames": [{
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_g8p83")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xw3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbhdl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_saf3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgfsr")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="NewObject" type="Area2D" unique_id=1788615568]
+script = ExtResource("1_k8xky")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1239264248]
+shape = SubResource("RectangleShape2D_k8xky")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=93182341]
+position = Vector2(-1, 0)
+sprite_frames = SubResource("SpriteFrames_e2ktp")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.9607329
+
+[node name="SFXPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1036832661]
+stream = ExtResource("3_g8p83")
+
+[node name="BGMPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1878734620]
+stream = ExtResource("4_5xw3g")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
